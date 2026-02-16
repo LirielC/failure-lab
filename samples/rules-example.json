@@ -1,0 +1,40 @@
+[
+  {
+    "host": "api.example.com",
+    "pathPrefix": "/v1/users",
+    "method": "GET",
+    "fault": {
+      "type": "FIXED_DELAY",
+      "delayMs": 800
+    },
+    "enabled": true
+  },
+  {
+    "host": "api.example.com",
+    "pathPrefix": "/v1/payments",
+    "fault": {
+      "type": "FAIL_RATE",
+      "rate": 0.3,
+      "statusCode": 500
+    },
+    "enabled": true
+  },
+  {
+    "host": "api.example.com",
+    "fault": {
+      "type": "JITTER",
+      "minMs": 50,
+      "maxMs": 500
+    },
+    "enabled": true
+  },
+  {
+    "host": "database-service.local",
+    "fault": {
+      "type": "STATUS_OVERRIDE",
+      "statusCode": 503,
+      "body": "Service Unavailable - simulated outage"
+    },
+    "enabled": false
+  }
+]

@@ -1,0 +1,119 @@
+{
+  "name": "failure-lab",
+  "displayName": "Failure Lab",
+  "description": "Local chaos engineering tool — inject faults into HTTP calls via proxy",
+  "version": "0.2.0",
+  "publisher": "FailureLab",
+  "license": "MIT",
+  "icon": "resources/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/LirielC/failure-lab"
+  },
+  "keywords": ["chaos engineering", "fault injection", "proxy", "testing", "resilience"],
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Testing"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "failure-lab",
+          "title": "Failure Lab",
+          "icon": "resources/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "failure-lab": [
+        {
+          "type": "webview",
+          "id": "failureLab.sidebar",
+          "name": "Failure Lab"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "failureLab.toggle",
+        "title": "Failure Lab: Toggle Chaos"
+      },
+      {
+        "command": "failureLab.exportRules",
+        "title": "Failure Lab: Export Rules"
+      },
+      {
+        "command": "failureLab.importRules",
+        "title": "Failure Lab: Import Rules"
+      },
+      {
+        "command": "failureLab.startCore",
+        "title": "Failure Lab: Start Core"
+      },
+      {
+        "command": "failureLab.stopCore",
+        "title": "Failure Lab: Stop Core"
+      },
+      {
+        "command": "failureLab.restartCore",
+        "title": "Failure Lab: Restart Core"
+      },
+      {
+        "command": "failureLab.showCoreLogs",
+        "title": "Failure Lab: Show Core Logs"
+      }
+    ],
+    "configuration": {
+      "title": "Failure Lab",
+      "properties": {
+        "failureLab.corePath": {
+          "type": "string",
+          "default": "",
+          "description": "Path to failure-lab-core JAR file. Leave empty for auto-detection."
+        },
+        "failureLab.javaHome": {
+          "type": "string",
+          "default": "",
+          "description": "Path to Java 21+ JDK/JRE. Leave empty for auto-detection."
+        },
+        "failureLab.autoStart": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically start core when the extension activates."
+        },
+        "failureLab.autoRestart": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically restart core if it crashes."
+        },
+        "failureLab.coreArgs": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": [],
+          "description": "Additional CLI arguments for core startup (e.g. [\"--proxy-port\", \"8888\"])."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint src --ext ts",
+    "package": "vsce package"
+  },
+  "dependencies": {
+    "@vscode/codicons": "^0.0.36"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.3.0"
+  }
+}
